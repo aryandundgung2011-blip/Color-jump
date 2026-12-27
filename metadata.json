@@ -1,0 +1,6 @@
+{
+  "name": "Color Jump",
+  "description": "A vibrant cartoon 2D endless platform runner with one-touch jumping, coins, unlockable critters, music, and a global leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

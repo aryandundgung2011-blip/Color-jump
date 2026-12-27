@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Persistent Color Jump player progress, coin wallet, character unlocks, and audio preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public player nickname shown on the leaderboard."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest single-run platform score achieved by the player."
+        },
+        "totalCoins": {
+          "type": "integer",
+          "description": "Current spendable coin balance."
+        },
+        "totalRuns": {
+          "type": "integer",
+          "description": "Lifetime completed runs."
+        },
+        "selectedCharacterId": {
+          "type": "string",
+          "enum": ["pip", "berry", "zuzu", "mochi", "tango", "nova"],
+          "description": "Currently equipped critter character ID."
+        },
+        "unlockedCharacterIds": {
+          "type": "array",
+          "description": "List of unlocked critter character IDs."
+        },
+        "musicEnabled": {
+          "type": "boolean",
+          "description": "Whether background chiptune music is enabled."
+        },
+        "sfxEnabled": {
+          "type": "boolean",
+          "description": "Whether arcade sound effects are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bestScore",
+        "totalCoins",
+        "totalRuns",
+        "selectedCharacterId",
+        "unlockedCharacterIds",
+        "musicEnabled",
+        "sfxEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII global high-score leaderboard row for a player.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the leaderboard player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown on the global board."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Player's highest recorded score."
+        },
+        "selectedCharacterId": {
+          "type": "string",
+          "enum": ["pip", "berry", "zuzu", "mochi", "tango", "nova"],
+          "description": "Equipped critter avatar ID shown beside the score."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bestScore",
+        "selectedCharacterId",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private per-user Color Jump player profile and progress."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global high-score leaderboard entries readable by authenticated players and writable only by the owning user."
+    }
+  }
+}
